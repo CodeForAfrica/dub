@@ -56,11 +56,12 @@ if ! git merge --no-ff --no-commit "upstream/${UPSTREAM_BRANCH}"; then
 
   # Keep upstream history, but resolve the sync branch to the upstream tree so
   # the sync PR does not introduce CFA custom code. Preserve this workflow and
-  # script so future scheduled syncs continue to run after the PR is merged.
+  # its scripts so the review step and future scheduled syncs keep running.
   git read-tree --reset -u "upstream/${UPSTREAM_BRANCH}"
 
   for path in \
-    "scripts/github/create-upstream-sync-pr.sh"
+    "scripts/github/create-upstream-sync-pr.sh" \
+    "scripts/github/review-upstream-sync.sh"
   do
     if git cat-file -e "origin/${BASE_BRANCH}:${path}" 2>/dev/null; then
       git restore --source "origin/${BASE_BRANCH}" --staged --worktree -- "${path}"
